@@ -1,0 +1,25 @@
+# 信用卡欺诈检测数据集(144 MB)——不进入版本控制
+data/
+
+# 系统 / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.ipynb_checkpoints/
+.mypy_cache/
+.pytest_cache/
+
+# Conda
+.conda/
+
+# 敏感 / 本地
+*.log
+.env
