@@ -103,9 +103,54 @@ ML/final-exp/
 
 ---
 
-## 7. 如何运行
+## 7. 数据集获取
 
-### 7.1 创建 Conda 环境
+数据文件 `data/creditcard.csv`(**144 MB,284,807 条交易**)未随仓库一并上传,需要在本地自行获取后放入指定位置,否则运行 notebook 时会报 `FileNotFoundError`。
+
+### 7.1 下载来源
+
+推荐从以下任一来源下载(数据完全一致):
+
+- **Kaggle** (推荐):<https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud>
+  - 需要登录 Kaggle 账号;同意数据集条款后点击 `Download`
+  - 也可用 Kaggle CLI:`kaggle datasets download -d mlg-ulb/creditcardfraud`
+- **GitHub 镜像**:部分 ULB 相关仓库提供 CSV 镜像,搜索 `creditcard.csv mlg-ulb` 即可
+- **UCI / OpenML** 等同源镜像站点也可获取等价文件
+
+> ⚠️ 协议为 **ODbL (Open Database License)**,仅用于学习/研究,商用需注意署名。
+
+### 7.2 放置位置
+
+下载后,确保文件位于以下路径(与 `fraud_detection.ipynb` 相对):
+
+```text
+ML/final-exp/
+├── data/
+│   └── creditcard.csv    ← 放这里(必须叫这个名字,大小 ~144 MB)
+├── fraud_detection.ipynb
+├── environment.yml
+└── README.md
+```
+
+### 7.3 校验下载完整性
+
+下载完成后可以快速校验行数与文件大小,确认未下载到残缺文件:
+
+```bash
+cd ML/final-exp/data
+ls -lh creditcard.csv   # 应当约 144 MB
+wc -l  creditcard.csv   # 应当是 284,808(284,807 条 + 1 行表头)
+```
+
+### 7.4 如果想使用别的数据集
+
+notebook 中所有路径都通过 `DATA_PATH = 'data/creditcard.csv'` 一处常量指定。如果换成同格式的其他 CSV(同样含 `Time / Amount / V1..V28 / Class` 列),只需修改该常量即可。
+
+---
+
+## 8. 如何运行
+
+### 8.1 创建 Conda 环境
 
 仓库根目录已经有 `deeplearning` 环境可直接复用;若需要独立环境,使用本目录的 `environment.yml`:
 
@@ -122,7 +167,7 @@ conda activate deeplearning
 pip install imbalanced-learn
 ```
 
-### 7.2 启动并运行笔记本
+### 8.2 启动并运行笔记本
 
 ```bash
 cd ML/final-exp
@@ -131,7 +176,7 @@ jupyter notebook fraud_detection.ipynb
 
 浏览器会自动打开笔记本页面,选择 **Cell → Run All**(或逐个运行)。
 
-### 7.3 脚本式执行(可选,无需打开浏览器)
+### 8.3 脚本式执行(可选,无需打开浏览器)
 
 ```bash
 cd ML/final-exp
@@ -140,7 +185,7 @@ jupyter nbconvert --to notebook --execute fraud_detection.ipynb --inplace
 
 执行完毕后,`fraud_detection.ipynb` 中所有 Cell 都已运行过,可视化图表会嵌入到 notebook 中。
 
-### 7.4 关键参数
+### 8.4 关键参数
 
 - 随机种子:`RANDOM_STATE = 42`(全局固定,保证可复现)
 - 训练/测试划分:分层 8:2(`stratify=y`)
@@ -148,7 +193,7 @@ jupyter nbconvert --to notebook --execute fraud_detection.ipynb --inplace
 - 决策树:`max_depth=12, min_samples_leaf=5`
 - 随机森林:`n_estimators=200, max_depth=16, min_samples_leaf=2, n_jobs=-1`
 
-### 7.5 预计耗时(MacBook Air, 8 核)
+### 8.5 预计耗时(MacBook Air, 8 核)
 
 - 数据加载 + 探索:约 10–15 秒
 - SMOTE 过采样:约 5–10 秒
