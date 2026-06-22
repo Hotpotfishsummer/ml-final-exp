@@ -152,7 +152,7 @@ notebook 中所有路径都通过 `DATA_PATH = 'data/creditcard.csv'` 一处常�
 
 ### 8.1 创建 Conda 环境
 
-仓库根目录已经有 `deeplearning` 环境可直接复用;若需要独立环境,使用本目录的 `environment.yml`:
+本项目自带 `environment.yml`,使用它创建独立的 `fraud-detection` 环境:
 
 ```bash
 cd ML/final-exp
@@ -160,12 +160,7 @@ conda env create -f environment.yml
 conda activate fraud-detection
 ```
 
-复用已有 `deeplearning` 环境(只需补装 imbalanced-learn):
-
-```bash
-conda activate deeplearning
-pip install imbalanced-learn
-```
+> 该环境包含运行 notebook 所需的全部依赖(numpy / pandas / scikit-learn / imbalanced-learn / matplotlib / seaborn / jupyter)。请勿混用其他环境,以免依赖差异导致结果不一致。
 
 ### 8.2 启动并运行笔记本
 
